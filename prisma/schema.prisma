@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../server/generated"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// Carpetas y archivos del explorador. Borrar/renombrar solo cambia este índice.
+model Nodo {
+  id        Int      @id @default(autoincrement())
+  padreId   Int?
+  padre     Nodo?    @relation("arbol", fields: [padreId], references: [id], onDelete: Cascade)
+  hijos     Nodo[]   @relation("arbol")
+  tipo      String // "carpeta" | "archivo"
+  nombre    String
+  destino   String? // "ario" | "github"
+  url       String?
+  bytes     Int      @default(0)
+  mime      String?
+  sha256    String?
+  costoWinc String? // costo real reportado por Turbo (winc), si aplica
+  corsOk    Boolean?
+  creado    DateTime @default(now())
+
+  @@unique([padreId, nombre])
+}

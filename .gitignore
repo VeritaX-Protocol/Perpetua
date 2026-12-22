@@ -1,0 +1,7 @@
+node_modules
+dist
+server/generated
+*.db
+*.db-journal
+config.local.json
+.env
